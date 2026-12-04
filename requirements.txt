@@ -1,0 +1,26 @@
+# Core LangChain framework
+langchain
+langchain-text-splitters
+
+# LLM providers: Google Gemini and Groq
+langchain-google-genai
+langchain-groq
+
+# Embeddings: Hugging Face / local embedding models
+langchain-huggingface
+sentence-transformers
+
+# Vector database
+langchain-chroma
+
+# Document loading and parsing
+pypdf
+docx2txt
+beautifulsoup4
+
+# Environment variables and app interface
+python-dotenv
+streamlit
+
+# Optional development utility
+tiktoken

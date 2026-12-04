@@ -1,0 +1,278 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R ] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2648 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 54 738 Tm
+(CS 5181: Machine Learning & NLP) Tj
+/F2 14 Tf
+1 0 0 1 54 712 Tm
+(Lecture 4: Attention Mechanisms and the Transformer Architecture) Tj
+/F1 10 Tf
+1 0 0 1 54 692 Tm
+(Course Module: Deep Learning for Sequence Modeling) Tj
+/F2 12 Tf
+1 0 0 1 54 664 Tm
+(1. Introduction and Motivation) Tj
+/F1 11 Tf
+1 0 0 1 54 647 Tm
+(Prior to 2017, sequence transduction tasks such as machine translation relied heavily on) Tj
+/F1 11 Tf
+1 0 0 1 54 632 Tm
+(Recurrent Neural Networks \(RNNs\), Long Short-Term Memory \(LSTM\) networks, and Gated) Tj
+/F1 11 Tf
+1 0 0 1 54 617 Tm
+(Recurrent Units \(GRUs\). These architectures process tokens sequentially from left to right,) Tj
+/F1 11 Tf
+1 0 0 1 54 602 Tm
+(maintaining a hidden state h_t that summarizes past context.) Tj
+/F1 11 Tf
+1 0 0 1 54 572 Tm
+(Sequential processing introduces two major limitations:) Tj
+/F1 11 Tf
+1 0 0 1 54 557 Tm
+(  1. Parallelization Bottleneck: Training step t cannot execute until step t-1 finishes,) Tj
+/F1 11 Tf
+1 0 0 1 54 542 Tm
+(     preventing full GPU utilization across long training sequences.) Tj
+/F1 11 Tf
+1 0 0 1 54 527 Tm
+(  2. Long-Range Dependency Decay: Information between distant tokens must pass through) Tj
+/F1 11 Tf
+1 0 0 1 54 512 Tm
+(     O\(n\) sequential operations, making it harder to learn long-range relationships.) Tj
+/F1 11 Tf
+1 0 0 1 54 482 Tm
+(In 'Attention Is All You Need' \(Vaswani et al., 2017\), the Transformer architecture) Tj
+/F1 11 Tf
+1 0 0 1 54 467 Tm
+(eliminates recurrence entirely and relies solely on attention mechanisms to capture global) Tj
+/F1 11 Tf
+1 0 0 1 54 452 Tm
+(dependencies between input and output tokens in constant O\(1\) path length.) Tj
+/F2 12 Tf
+1 0 0 1 54 422 Tm
+(2. Scaled Dot-Product Attention) Tj
+/F1 11 Tf
+1 0 0 1 54 405 Tm
+(An attention function maps a query and a set of key-value pairs to an output vector.) Tj
+/F1 11 Tf
+1 0 0 1 54 390 Tm
+(Given matrices Q \(queries\), K \(keys of dimension d_k\), and V \(values of dimension d_v\):) Tj
+/F2 11 Tf
+1 0 0 1 54 360 Tm
+(    Attention\(Q, K, V\) = softmax\( \(Q * K^T\) / sqrt\(d_k\) \) * V) Tj
+/F1 11 Tf
+1 0 0 1 54 330 Tm
+(Each row of Q * K^T measures similarity between a query token and every key token.) Tj
+/F1 11 Tf
+1 0 0 1 54 315 Tm
+(Dividing by sqrt\(d_k\) prevents large dot-product magnitudes from pushing softmax into) Tj
+/F1 11 Tf
+1 0 0 1 54 300 Tm
+(saturation regions where gradients become vanishingly small. A softmax normalization) Tj
+/F1 11 Tf
+1 0 0 1 54 285 Tm
+(converts the scaled scores into attention weights summing to 1 across all keys.) Tj
+/F1 9 Tf
+1 0 0 1 54 36 Tm
+(CourseMateAI Sample Lecture Notes  |  Page 1 of 3) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2486 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 54 738 Tm
+(3. Multi-Head Attention) Tj
+/F1 11 Tf
+1 0 0 1 54 721 Tm
+(Instead of computing a single attention map over d_model dimensions, Multi-Head Attention) Tj
+/F1 11 Tf
+1 0 0 1 54 706 Tm
+(linearly projects Q, K, and V into h parallel representation subspaces \(heads\).) Tj
+/F1 11 Tf
+1 0 0 1 54 676 Tm
+(In the base Transformer configuration from Vaswani et al. \(2017\):) Tj
+/F1 11 Tf
+1 0 0 1 54 661 Tm
+(  - Model embedding dimension \(d_model\): 512) Tj
+/F1 11 Tf
+1 0 0 1 54 646 Tm
+(  - Number of attention heads \(h\): 8) Tj
+/F1 11 Tf
+1 0 0 1 54 631 Tm
+(  - Per-head key/value dimension \(d_k = d_v\): 512 / 8 = 64) Tj
+/F1 11 Tf
+1 0 0 1 54 616 Tm
+(  - Number of encoder and decoder layers \(N\): 6 each) Tj
+/F1 11 Tf
+1 0 0 1 54 601 Tm
+(  - Feed-forward inner dimension \(d_ff\): 2048) Tj
+/F1 11 Tf
+1 0 0 1 54 571 Tm
+(Each head computes Scaled Dot-Product Attention independently. Their outputs are) Tj
+/F1 11 Tf
+1 0 0 1 54 556 Tm
+(concatenated and projected via output matrix W_O. Using multiple heads lets the model) Tj
+/F1 11 Tf
+1 0 0 1 54 541 Tm
+(simultaneously attend to syntactic, semantic, and positional relationships.) Tj
+/F2 12 Tf
+1 0 0 1 54 511 Tm
+(4. Positional Encoding) Tj
+/F1 11 Tf
+1 0 0 1 54 494 Tm
+(Because self-attention processes all tokens simultaneously without recurrence or) Tj
+/F1 11 Tf
+1 0 0 1 54 479 Tm
+(convolution, the layer itself has no built-in notion of token order. To inject order,) Tj
+/F1 11 Tf
+1 0 0 1 54 464 Tm
+(positional encodings of dimension d_model are added to the input embeddings:) Tj
+/F1 11 Tf
+1 0 0 1 54 434 Tm
+(    PE\(pos, 2i\)   = sin\( pos / 10000^\(2i / d_model\) \)) Tj
+/F1 11 Tf
+1 0 0 1 54 419 Tm
+(    PE\(pos, 2i+1\) = cos\( pos / 10000^\(2i / d_model\) \)) Tj
+/F1 11 Tf
+1 0 0 1 54 389 Tm
+(Sinusoidal wavelengths form a geometric progression from 2*pi to 10000 * 2*pi, allowing) Tj
+/F1 11 Tf
+1 0 0 1 54 374 Tm
+(relative offsets PE\(pos + k\) to be expressed as linear transformations of PE\(pos\).) Tj
+/F2 12 Tf
+1 0 0 1 54 344 Tm
+(5. Encoder and Decoder Structure) Tj
+/F1 11 Tf
+1 0 0 1 54 327 Tm
+(Each Encoder layer contains two sub-layers: \(1\) Multi-Head Self-Attention and \(2\) a) Tj
+/F1 11 Tf
+1 0 0 1 54 312 Tm
+(Position-wise Feed-Forward Network \(two linear layers with ReLU activation in the) Tj
+/F1 11 Tf
+1 0 0 1 54 297 Tm
+(original paper\). Each sub-layer uses a residual connection and Layer Normalization.) Tj
+/F1 9 Tf
+1 0 0 1 54 36 Tm
+(CourseMateAI Sample Lecture Notes  |  Page 2 of 3) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2352 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 54 738 Tm
+(5. Encoder and Decoder Structure \(Continued\)) Tj
+/F1 11 Tf
+1 0 0 1 54 721 Tm
+(Each Decoder layer inserts a third sub-layer between self-attention and the feed-forward) Tj
+/F1 11 Tf
+1 0 0 1 54 706 Tm
+(network: Cross-Attention over the encoder's final output representations.) Tj
+/F1 11 Tf
+1 0 0 1 54 676 Tm
+(Additionally, the decoder's self-attention layer applies a causal look-ahead mask) Tj
+/F1 11 Tf
+1 0 0 1 54 661 Tm
+(\(setting future positions to -infinity before softmax\) so that predictions for position t) Tj
+/F1 11 Tf
+1 0 0 1 54 646 Tm
+(can depend only on known outputs at positions strictly less than t.) Tj
+/F2 12 Tf
+1 0 0 1 54 616 Tm
+(6. Complexity Comparison & Practical RAG Relevance) Tj
+/F1 11 Tf
+1 0 0 1 54 599 Tm
+(Computational complexity per layer for sequence length n and representation dimension d:) Tj
+/F1 11 Tf
+1 0 0 1 54 584 Tm
+(  - Self-Attention:  O\(n^2 * d\) operations, O\(1\) sequential steps, O\(1\) max path length) Tj
+/F1 11 Tf
+1 0 0 1 54 569 Tm
+(  - Recurrent \(RNN\): O\(n * d^2\) operations, O\(n\) sequential steps, O\(n\) max path length) Tj
+/F1 11 Tf
+1 0 0 1 54 554 Tm
+(  - Convolutional:   O\(k * n * d^2\) operations, O\(1\) sequential steps, O\(log_k\(n\)\) path) Tj
+/F1 11 Tf
+1 0 0 1 54 524 Tm
+(Notice that self-attention becomes quadratic O\(n^2\) in sequence length n. In Retrieval-) Tj
+/F1 11 Tf
+1 0 0 1 54 509 Tm
+(Augmented Generation \(RAG\) pipelines, documents are split into smaller chunks \(e.g.,) Tj
+/F1 11 Tf
+1 0 0 1 54 494 Tm
+(500 to 1,000 characters\) both to stay within embedding model token limits and to reduce) Tj
+/F1 11 Tf
+1 0 0 1 54 479 Tm
+(noisy context passed into the LLM's attention window.) Tj
+/F2 12 Tf
+1 0 0 1 54 449 Tm
+(7. Key Takeaways) Tj
+/F1 11 Tf
+1 0 0 1 54 432 Tm
+(  - Self-attention connects every token pair directly in O\(1\) path length.) Tj
+/F1 11 Tf
+1 0 0 1 54 417 Tm
+(  - Scaling by 1 / sqrt\(d_k\) stabilizes gradients during training.) Tj
+/F1 11 Tf
+1 0 0 1 54 402 Tm
+(  - Multi-head attention enables diverse parallel attention patterns.) Tj
+/F1 11 Tf
+1 0 0 1 54 387 Tm
+(  - Positional encodings preserve sequence order without recurrence.) Tj
+/F1 11 Tf
+1 0 0 1 54 372 Tm
+(  - Causal masking enables autoregressive generation in decoder models.) Tj
+/F1 9 Tf
+1 0 0 1 54 36 Tm
+(CourseMateAI Sample Lecture Notes  |  Page 3 of 3) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000136 00000 n 
+0000000233 00000 n 
+0000000335 00000 n 
+0000003035 00000 n 
+0000003171 00000 n 
+0000005709 00000 n 
+0000005845 00000 n 
+0000008249 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+8386
+%%EOF

@@ -1,0 +1,48 @@
+Course Notes: Transformers & Self-Attention (CS/ML Study Sheet)
+Topic: Sequence Modeling, Attention Mechanisms, and Transformer Architecture
+Related Lecture: Module 4 - Attention Is All You Need
+
+1. Why Move Beyond RNNs and LSTMs?
+- Sequential bottleneck: Recurrent Neural Networks (RNNs) and LSTMs process tokens one step at a time (h_t depends on h_{t-1}), preventing parallelization across sequence length during training.
+- Long-range dependencies: Information from early tokens must travel through many recurrent steps, leading to vanishing/exploding gradients or memory compression bottlenecks.
+- Transformers solve both issues by replacing recurrence with self-attention, allowing every token to attend directly to every other token in O(1) path length.
+
+2. Self-Attention Intuition (Query, Key, Value)
+Think of self-attention like a soft dictionary lookup:
+- Query (Q): What the current token is looking for.
+- Key (K): What each token advertises it contains.
+- Value (V): The actual information each token passes along if selected.
+
+Formula for Scaled Dot-Product Attention:
+  Attention(Q, K, V) = softmax((Q @ K^T) / sqrt(d_k)) @ V
+
+Why divide by sqrt(d_k)?
+- When d_k (the key dimension) is large, the dot products Q @ K^T grow large in magnitude.
+- Large inputs push the softmax function into regions with extremely small gradients, slowing down training.
+- Scaling by 1 / sqrt(d_k) keeps the variance of the dot products around 1.
+
+3. Multi-Head Attention (MHA)
+- Instead of running a single attention function with d_model = 512, the Transformer projects Q, K, and V into h = 8 parallel subspaces ("heads"), each with d_k = d_v = 64 (since 512 / 8 = 64).
+- Benefit: Different heads can specialize—for example, one head tracks syntactic subject-verb agreement, while another tracks pronoun coreference or nearby punctuation.
+- Outputs from all heads are concatenated and passed through a final linear projection W_O.
+
+4. Positional Encoding (Injecting Word Order)
+- Because self-attention is permutation-equivariant (it treats input tokens like a bag of vectors without inherent order), positional information must be added to token embeddings.
+- The original Transformer adds sinusoidal positional encodings using sine (even dimensions) and cosine (odd dimensions) waves of different frequencies.
+- Advantage of sinusoidal encoding: deterministic, requires zero extra learned parameters, and can theoretically extrapolate to sequence lengths longer than those seen during training.
+
+5. Residual Connections & Layer Normalization
+- Every sub-layer (Multi-Head Attention and Position-wise Feed-Forward Network) is wrapped with a residual skip connection followed by Layer Normalization: LayerNorm(x + Sublayer(x)).
+- Why LayerNorm instead of BatchNorm? In NLP/sequence tasks, sentence lengths vary and batch statistics across tokens are noisy; LayerNorm normalizes independently across the feature dimension for each token.
+
+6. Encoder vs. Decoder Usage in Modern Models
+- Encoder-only models (e.g., BERT, RoBERTa): Use bidirectional self-attention without masking. Best for classification, named entity recognition, and dense text embeddings (often used in RAG retrieval!).
+- Decoder-only models (e.g., GPT, Llama, Claude, Gemini): Use causal (masked) self-attention so token t cannot look ahead at tokens > t. Best for autoregressive text generation.
+- Encoder-Decoder models (e.g., T5, BART, original Transformer): Encode the source sequence bidirectionally and use cross-attention in the decoder. Best for translation and summarization.
+
+7. Quick Exam / Interview Review Questions
+Q: What is the time and memory complexity of standard self-attention with respect to sequence length n?
+A: O(n^2) in both time and memory (due to the n x n attention score matrix), which is why very long contexts are expensive without optimizations like FlashAttention or sliding-window attention.
+
+Q: What is the difference between self-attention and cross-attention?
+A: In self-attention, Q, K, and V all come from the same sequence. In cross-attention (used in the decoder), Q comes from the decoder's previous layer while K and V come from the encoder's output.
