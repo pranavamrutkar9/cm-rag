@@ -1,0 +1,1577 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R ] /Count 18 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2924 >>
+stream
+BT
+/F2 17 Tf
+1 0 0 1 52 740 Tm
+(CS 5181: Machine Learning, NLP & Retrieval Systems) Tj
+/F2 13 Tf
+1 0 0 1 52 716 Tm
+(Comprehensive Course Notes: Transformers, Embeddings, and RAG) Tj
+/F1 10 Tf
+1 0 0 1 52 698 Tm
+(Modules 4 - 7  |  Deep Learning for Sequence Modeling & Applied Retrieval) Tj
+/F2 12 Tf
+1 0 0 1 52 675 Tm
+(1. Introduction and Motivation for Transformers) Tj
+/F1 11 Tf
+1 0 0 1 52 658 Tm
+(Prior to 2017, sequence transduction tasks such as machine translation, summarization,) Tj
+/F1 11 Tf
+1 0 0 1 52 643 Tm
+(and named entity recognition relied heavily on Recurrent Neural Networks \(RNNs\), Long) Tj
+/F1 11 Tf
+1 0 0 1 52 628 Tm
+(Short-Term Memory \(LSTM\) networks, and Gated Recurrent Units \(GRUs\). These architectures) Tj
+/F1 11 Tf
+1 0 0 1 52 613 Tm
+(process tokens sequentially from left to right, maintaining a hidden state h_t that) Tj
+/F1 11 Tf
+1 0 0 1 52 598 Tm
+(summarizes past context up to step t.) Tj
+/F1 11 Tf
+1 0 0 1 52 574 Tm
+(Sequential recurrence introduces two fundamental bottlenecks:) Tj
+/F1 11 Tf
+1 0 0 1 52 559 Tm
+(  1. Parallelization Bottleneck: Computing hidden state h_t depends directly on) Tj
+/F1 11 Tf
+1 0 0 1 52 544 Tm
+(  1. h_{t-1}. Because each time step waits for the previous one, modern GPUs and) Tj
+/F1 11 Tf
+1 0 0 1 52 529 Tm
+(  1. TPUs cannot parallelize computation across the sequence length during) Tj
+/F1 11 Tf
+1 0 0 1 52 514 Tm
+(  1. training.) Tj
+/F1 11 Tf
+1 0 0 1 52 499 Tm
+(  2. Long-Range Dependency Decay: Signals between tokens separated by distance n) Tj
+/F1 11 Tf
+1 0 0 1 52 484 Tm
+(  2. must traverse O\(n\) sequential matrix multiplications, causing gradient) Tj
+/F1 11 Tf
+1 0 0 1 52 469 Tm
+(  2. vanishing or memory compression loss over long passages.) Tj
+/F1 11 Tf
+1 0 0 1 52 445 Tm
+(In 'Attention Is All You Need' \(Vaswani et al., 2017\), the Transformer architecture) Tj
+/F1 11 Tf
+1 0 0 1 52 430 Tm
+(removes recurrence entirely and relies solely on self-attention mechanisms to connect) Tj
+/F1 11 Tf
+1 0 0 1 52 415 Tm
+(any pair of tokens in O\(1\) path length.) Tj
+/F2 12 Tf
+1 0 0 1 52 391 Tm
+(2. Scaled Dot-Product Attention) Tj
+/F1 11 Tf
+1 0 0 1 52 374 Tm
+(An attention function maps a query vector and a set of key-value vector pairs to a) Tj
+/F1 11 Tf
+1 0 0 1 52 359 Tm
+(weighted output vector. Given matrices Q \(queries\), K \(keys of dimension d_k\), and V) Tj
+/F1 11 Tf
+1 0 0 1 52 344 Tm
+(\(values of dimension d_v\):) Tj
+/F2 11 Tf
+1 0 0 1 52 320 Tm
+(    Attention\(Q, K, V\) = softmax\( \(Q * K^T\) / sqrt\(d_k\) \) * V) Tj
+/F1 11 Tf
+1 0 0 1 52 296 Tm
+(Each dot product q_i . k_j measures compatibility between query token i and key token j.) Tj
+/F1 11 Tf
+1 0 0 1 52 281 Tm
+(Dividing by sqrt\(d_k\) keeps the variance of dot products near 1 so softmax does not) Tj
+/F1 11 Tf
+1 0 0 1 52 266 Tm
+(saturate into regions with tiny gradients when d_k is large.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 1 of 18) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2725 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(3. Multi-Head Attention \(MHA\)) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Running a single attention operation averages all semantic and syntactic signals into) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(one distribution. Multi-Head Attention instead projects Q, K, and V into h distinct) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(lower-dimensional subspaces using learned projection matrices W_Q^i, W_K^i, and W_V^i) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(for each head i.) Tj
+/F1 11 Tf
+1 0 0 1 52 654 Tm
+(In the classic base Transformer configuration:) Tj
+/F1 11 Tf
+1 0 0 1 52 639 Tm
+(  - Model embedding dimension \(d_model\): 512) Tj
+/F1 11 Tf
+1 0 0 1 52 624 Tm
+(  - Number of parallel attention heads \(h\): 8) Tj
+/F1 11 Tf
+1 0 0 1 52 609 Tm
+(  - Per-head key and value dimension \(d_k = d_v\): 512 / 8 = 64) Tj
+/F1 11 Tf
+1 0 0 1 52 594 Tm
+(  - Encoder and decoder stack depth \(N\): 6 layers each) Tj
+/F1 11 Tf
+1 0 0 1 52 579 Tm
+(  - Position-wise feed-forward hidden dimension \(d_ff\): 2048) Tj
+/F1 11 Tf
+1 0 0 1 52 555 Tm
+(Each head executes Scaled Dot-Product Attention independently. Their outputs are) Tj
+/F1 11 Tf
+1 0 0 1 52 540 Tm
+(concatenated along the feature dimension and linearly projected through output matrix) Tj
+/F1 11 Tf
+1 0 0 1 52 525 Tm
+(W_O. Different heads naturally specialize in different phenomena, such as subject-verb) Tj
+/F1 11 Tf
+1 0 0 1 52 510 Tm
+(agreement, coreference resolution, or local phrasing.) Tj
+/F2 12 Tf
+1 0 0 1 52 486 Tm
+(4. Positional Encoding and Word Order) Tj
+/F1 11 Tf
+1 0 0 1 52 469 Tm
+(Pure self-attention is permutation-equivariant: permuting the input tokens simply) Tj
+/F1 11 Tf
+1 0 0 1 52 454 Tm
+(permutes the output vectors in the same way. Without positional signals, 'the dog chased) Tj
+/F1 11 Tf
+1 0 0 1 52 439 Tm
+(the cat' and 'the cat chased the dog' would yield identical unordered representations.) Tj
+/F1 11 Tf
+1 0 0 1 52 415 Tm
+(To inject sequence order, positional vectors of size d_model are added to token) Tj
+/F1 11 Tf
+1 0 0 1 52 400 Tm
+(embeddings at the input of the encoder and decoder stacks using deterministic sinusoids:) Tj
+/F2 11 Tf
+1 0 0 1 52 376 Tm
+(    PE\(pos, 2i\)   = sin\( pos / 10000^\(2i / d_model\) \)) Tj
+/F2 11 Tf
+1 0 0 1 52 361 Tm
+(    PE\(pos, 2i+1\) = cos\( pos / 10000^\(2i / d_model\) \)) Tj
+/F1 11 Tf
+1 0 0 1 52 337 Tm
+(Wavelengths span a geometric progression from 2*pi to 10000 * 2*pi. Because sin\(a+b\) and) Tj
+/F1 11 Tf
+1 0 0 1 52 322 Tm
+(cos\(a+b\) can be written as linear combinations of sin\(a\) and cos\(a\), any fixed relative) Tj
+/F1 11 Tf
+1 0 0 1 52 307 Tm
+(offset k can be represented as a linear transformation of PE\(pos\).) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 2 of 18) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2762 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(5. Encoder and Decoder Structure) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(The original Transformer consists of an Encoder stack on the left and a Decoder stack on) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(the right.) Tj
+/F1 11 Tf
+1 0 0 1 52 684 Tm
+(Each Encoder layer contains two sub-layers:) Tj
+/F1 11 Tf
+1 0 0 1 52 669 Tm
+(  1. Bidirectional Multi-Head Self-Attention: every token attends to all tokens in) Tj
+/F1 11 Tf
+1 0 0 1 52 654 Tm
+(  1. the input sequence without restriction.) Tj
+/F1 11 Tf
+1 0 0 1 52 639 Tm
+(  2. Position-wise Feed-Forward Network \(FFN\): applied identically and) Tj
+/F1 11 Tf
+1 0 0 1 52 624 Tm
+(  2. independently to each token position.) Tj
+/F1 11 Tf
+1 0 0 1 52 600 Tm
+(Each Decoder layer contains three sub-layers:) Tj
+/F1 11 Tf
+1 0 0 1 52 585 Tm
+(  1. Masked \(Causal\) Multi-Head Self-Attention: adds an upper-triangular mask of) Tj
+/F1 11 Tf
+1 0 0 1 52 570 Tm
+(  1. -infinity before softmax so position t cannot attend to future positions > t) Tj
+/F1 11 Tf
+1 0 0 1 52 555 Tm
+(  1. during training.) Tj
+/F1 11 Tf
+1 0 0 1 52 540 Tm
+(  2. Encoder-Decoder Cross-Attention: queries Q come from the previous decoder) Tj
+/F1 11 Tf
+1 0 0 1 52 525 Tm
+(  2. layer, while keys K and values V come from the final encoder output.) Tj
+/F1 11 Tf
+1 0 0 1 52 510 Tm
+(  3. Position-wise Feed-Forward Network: refines the combined representation before) Tj
+/F1 11 Tf
+1 0 0 1 52 495 Tm
+(  3. passing to the next decoder block.) Tj
+/F2 12 Tf
+1 0 0 1 52 471 Tm
+(6. Computational Complexity Comparison) Tj
+/F1 11 Tf
+1 0 0 1 52 454 Tm
+(For sequence length n, representation dimension d, and kernel width k:) Tj
+/F1 11 Tf
+1 0 0 1 52 439 Tm
+(  - Self-Attention: O\(n^2 * d\) operations per layer, O\(1\) sequential operations,) Tj
+/F1 11 Tf
+1 0 0 1 52 424 Tm
+(  - O\(1\) maximum path length between any two positions.) Tj
+/F1 11 Tf
+1 0 0 1 52 409 Tm
+(  - Recurrent \(RNN\): O\(n * d^2\) operations per layer, O\(n\) sequential operations,) Tj
+/F1 11 Tf
+1 0 0 1 52 394 Tm
+(  - O\(n\) maximum path length.) Tj
+/F1 11 Tf
+1 0 0 1 52 379 Tm
+(  - Convolutional: O\(k * n * d^2\) operations per layer, O\(1\) sequential operations,) Tj
+/F1 11 Tf
+1 0 0 1 52 364 Tm
+(  - O\(log_k\(n\)\) maximum path length with dilated convolutions.) Tj
+/F1 11 Tf
+1 0 0 1 52 340 Tm
+(Self-attention is faster than recurrence whenever sequence length n is smaller than) Tj
+/F1 11 Tf
+1 0 0 1 52 325 Tm
+(embedding dimension d \(which holds for typical 512-to-2048 token chunks\), while its) Tj
+/F1 11 Tf
+1 0 0 1 52 310 Tm
+(quadratic O\(n^2\) memory footprint motivates chunking in RAG systems and efficient) Tj
+/F1 11 Tf
+1 0 0 1 52 295 Tm
+(attention kernels for long contexts.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 3 of 18) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2714 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(7. Residual Connections and Layer Normalization) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Deep Transformer stacks with dozens or hundreds of layers cannot train reliably without) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(residual skip connections and normalization. Every sub-layer is paired with a residual) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(bypass path that adds the sub-layer's input directly to its output.) Tj
+/F2 12 Tf
+1 0 0 1 52 669 Tm
+(7.1 Post-LN vs. Pre-LN Formulations) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(Two placement conventions exist for Layer Normalization \(LayerNorm\):) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(  - Post-LN \(Original 2017 Transformer\): output = LayerNorm\(x + Sublayer\(x\)\). While) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(  - Post-LN can achieve strong final accuracy, gradients near the output layer are) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  - large, requiring careful learning-rate warmup to prevent training divergence.) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  - Pre-LN \(Modern LLMs such as GPT, Llama, and Mistral\): output = x +) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(  - Sublayer\(LayerNorm\(x\)\). Keeping an uninterrupted identity path from the first) Tj
+/F1 11 Tf
+1 0 0 1 52 562 Tm
+(  - layer to the final layer stabilizes gradients and eliminates much of the warmup) Tj
+/F1 11 Tf
+1 0 0 1 52 547 Tm
+(  - sensitivity.) Tj
+/F2 12 Tf
+1 0 0 1 52 523 Tm
+(7.2 Why LayerNorm Instead of BatchNorm?) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(Batch Normalization computes mean and variance across the batch dimension for each) Tj
+/F1 11 Tf
+1 0 0 1 52 491 Tm
+(feature channel. In NLP and sequence tasks, sequences in a mini-batch have varying) Tj
+/F1 11 Tf
+1 0 0 1 52 476 Tm
+(lengths, padded tokens distort statistics, and batch sizes for large models may be very) Tj
+/F1 11 Tf
+1 0 0 1 52 461 Tm
+(small per GPU.) Tj
+/F1 11 Tf
+1 0 0 1 52 437 Tm
+(LayerNorm normalizes across the d_model feature dimension independently for every single) Tj
+/F1 11 Tf
+1 0 0 1 52 422 Tm
+(token in every sequence. Because statistics depend only on one token vector, behavior is) Tj
+/F1 11 Tf
+1 0 0 1 52 407 Tm
+(identical during training and single-example inference.) Tj
+/F2 12 Tf
+1 0 0 1 52 383 Tm
+(7.3 RMSNorm in Modern Architectures) Tj
+/F1 11 Tf
+1 0 0 1 52 366 Tm
+(Many newer Transformers replace full LayerNorm with Root Mean Square Layer Normalization) Tj
+/F1 11 Tf
+1 0 0 1 52 351 Tm
+(\(RMSNorm\). RMSNorm omits mean-centering and normalizes solely by the root-mean-square) Tj
+/F1 11 Tf
+1 0 0 1 52 336 Tm
+(magnitude of activations, reducing memory bandwidth overhead while preserving empirical) Tj
+/F1 11 Tf
+1 0 0 1 52 321 Tm
+(stability.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 4 of 18) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2474 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(8. Position-Wise Feed-Forward Networks and Activations) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(While self-attention mixes information across different token positions, the Feed-) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(Forward Network \(FFN\) transforms each token's representation independently across its) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(feature channels. Research on mechanistic interpretability suggests that FFN layers) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(often store factual associations as key-value memories.) Tj
+/F2 12 Tf
+1 0 0 1 52 654 Tm
+(8.1 Standard Two-Layer FFN) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(In the original Transformer, the FFN expands the representation from d_model \(e.g., 512\)) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(up to d_ff = 4 * d_model \(2048\), applies a non-linearity, and projects back to d_model:) Tj
+/F2 11 Tf
+1 0 0 1 52 598 Tm
+(    FFN\(x\) = max\(0, x * W_1 + b_1\) * W_2 + b_2) Tj
+/F2 12 Tf
+1 0 0 1 52 574 Tm
+(8.2 GELU and SwiGLU) Tj
+/F1 11 Tf
+1 0 0 1 52 557 Tm
+(Modern LLMs rarely use raw ReLU because its zero slope for negative values can cause) Tj
+/F1 11 Tf
+1 0 0 1 52 542 Tm
+(dead neurons:) Tj
+/F1 11 Tf
+1 0 0 1 52 527 Tm
+(  - GELU \(Gaussian Error Linear Unit\): Smoothly weights inputs by their Gaussian) Tj
+/F1 11 Tf
+1 0 0 1 52 512 Tm
+(  - cumulative probability, used in BERT, GPT-2, and GPT-3.) Tj
+/F1 11 Tf
+1 0 0 1 52 497 Tm
+(  - SwiGLU \(Swish-Gated Linear Unit\): Uses three matrices \(gate, up-projection,) Tj
+/F1 11 Tf
+1 0 0 1 52 482 Tm
+(  - down-projection\) where the gate passes through Swish/SiLU and multiplies) Tj
+/F1 11 Tf
+1 0 0 1 52 467 Tm
+(  - element-wise with the up-projection. To keep total parameter count constant,) Tj
+/F1 11 Tf
+1 0 0 1 52 452 Tm
+(  - d_ff is typically scaled to \(8/3\) * d_model.) Tj
+/F2 12 Tf
+1 0 0 1 52 428 Tm
+(8.3 Mixture of Experts \(MoE\)) Tj
+/F1 11 Tf
+1 0 0 1 52 411 Tm
+(To scale model capacity without proportionally increasing compute per token, Sparse) Tj
+/F1 11 Tf
+1 0 0 1 52 396 Tm
+(Mixture-of-Experts models replace the single dense FFN with K separate expert FFNs \(for) Tj
+/F1 11 Tf
+1 0 0 1 52 381 Tm
+(example, 8 or 64 experts\) plus a lightweight learned router. For each token, the router) Tj
+/F1 11 Tf
+1 0 0 1 52 366 Tm
+(selects only the top-k \(usually k=1 or k=2\) experts, keeping active FLOPs low while) Tj
+/F1 11 Tf
+1 0 0 1 52 351 Tm
+(boosting total knowledge capacity.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 5 of 18) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 2886 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(9. Tokenization and Subword Segmentation) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Neural networks operate on numeric IDs, not raw Unicode strings. Choosing the right) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(granularity for splitting text into tokens directly impacts vocabulary size, sequence) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(length, multilingual coverage, and RAG chunking budgets.) Tj
+/F2 12 Tf
+1 0 0 1 52 669 Tm
+(9.1 Word vs. Character vs. Subword Tokenization) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(  - Word-level tokenization: Produces huge vocabularies and fails on rare words,) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(  - typos, code identifiers, and morphological variants \(e.g., 'compute',) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(  - 'computing', 'recompute' become unrelated IDs\).) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  - Character-level tokenization: Keeps vocabulary tiny \(~256 bytes\) with zero out-) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  - of-vocabulary tokens, but balloons sequence length by 4x-5x, making O\(n^2\)) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(  - attention prohibitively slow.) Tj
+/F1 11 Tf
+1 0 0 1 52 562 Tm
+(  - Subword tokenization: Strikes the optimal balance by keeping frequent words) Tj
+/F1 11 Tf
+1 0 0 1 52 547 Tm
+(  - intact while splitting rare words into meaningful pieces.) Tj
+/F2 12 Tf
+1 0 0 1 52 523 Tm
+(9.2 Common Algorithms) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(  1. Byte-Pair Encoding \(BPE\): Starts from individual characters or UTF-8 bytes and) Tj
+/F1 11 Tf
+1 0 0 1 52 491 Tm
+(  1. iteratively merges the most frequent adjacent symbol pair until reaching a) Tj
+/F1 11 Tf
+1 0 0 1 52 476 Tm
+(  1. target vocabulary size \(e.g., 50k to 128k tokens\). Used by GPT models via) Tj
+/F1 11 Tf
+1 0 0 1 52 461 Tm
+(  1. tiktoken.) Tj
+/F1 11 Tf
+1 0 0 1 52 446 Tm
+(  2. WordPiece: Similar to BPE, but merges pairs that maximize training corpus) Tj
+/F1 11 Tf
+1 0 0 1 52 431 Tm
+(  2. likelihood rather than raw frequency. Used in BERT.) Tj
+/F1 11 Tf
+1 0 0 1 52 416 Tm
+(  3. Unigram / SentencePiece: Starts with a large vocabulary and prunes low-utility) Tj
+/F1 11 Tf
+1 0 0 1 52 401 Tm
+(  3. subwords; treats whitespace as a normal symbol \('_'\), enabling language-) Tj
+/F1 11 Tf
+1 0 0 1 52 386 Tm
+(  3. agnostic tokenization without pre-splitting on spaces.) Tj
+/F2 12 Tf
+1 0 0 1 52 362 Tm
+(9.3 Rule of Thumb for Token Budgets) Tj
+/F1 11 Tf
+1 0 0 1 52 345 Tm
+(In English prose, 1 token averages roughly 4 characters or ~0.75 words. Code, JSON, and) Tj
+/F1 11 Tf
+1 0 0 1 52 330 Tm
+(non-English scripts often consume significantly more tokens per character. Therefore,) Tj
+/F1 11 Tf
+1 0 0 1 52 315 Tm
+(RAG systems that enforce strict context limits typically measure chunk sizes with a real) Tj
+/F1 11 Tf
+1 0 0 1 52 300 Tm
+(tokenizer such as tiktoken rather than character counts alone.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 6 of 18) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 2536 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(10. The Three Transformer Families) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Following the original encoder-decoder Transformer, practitioners discovered that) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(isolating either the encoder or the decoder creates specialized model families suited) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(for distinct NLP and RAG workloads.) Tj
+/F2 12 Tf
+1 0 0 1 52 669 Tm
+(10.1 Encoder-Only Models \(e.g., BERT, RoBERTa, ModernBERT\)) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(Encoder-only models apply bidirectional self-attention across the entire input) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(simultaneously. Because every token sees both left and right context, encoders build) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(rich contextual representations for understanding tasks:) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  - Strengths: Text classification, named entity recognition, cross-encoder) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  - reranking, and dense sentence embeddings for RAG vector search.) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(  - Training Objective: Masked Language Modeling \(MLM\), where roughly 15% of tokens) Tj
+/F1 11 Tf
+1 0 0 1 52 562 Tm
+(  - are masked or perturbed and the model predicts the original tokens from) Tj
+/F1 11 Tf
+1 0 0 1 52 547 Tm
+(  - surrounding context.) Tj
+/F2 12 Tf
+1 0 0 1 52 523 Tm
+(10.2 Decoder-Only Models \(e.g., GPT, Llama, Claude, Gemini\)) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(Decoder-only models drop the encoder and cross-attention blocks, leaving a stack of) Tj
+/F1 11 Tf
+1 0 0 1 52 491 Tm
+(causally masked self-attention and FFN layers.) Tj
+/F1 11 Tf
+1 0 0 1 52 476 Tm
+(  - Strengths: Open-ended generation, instruction following, reasoning, coding, and) Tj
+/F1 11 Tf
+1 0 0 1 52 461 Tm
+(  - grounded RAG answer synthesis.) Tj
+/F1 11 Tf
+1 0 0 1 52 446 Tm
+(  - Training Objective: Causal Language Modeling \(next-token prediction\), predicting) Tj
+/F1 11 Tf
+1 0 0 1 52 431 Tm
+(  - token t+1 from tokens 1..t.) Tj
+/F2 12 Tf
+1 0 0 1 52 407 Tm
+(10.3 Encoder-Decoder Models \(e.g., T5, BART, Flan-T5\)) Tj
+/F1 11 Tf
+1 0 0 1 52 390 Tm
+(Encoder-decoder models keep both stacks: the encoder reads the full input) Tj
+/F1 11 Tf
+1 0 0 1 52 375 Tm
+(bidirectionally while the decoder generates the output autoregressively via cross-) Tj
+/F1 11 Tf
+1 0 0 1 52 360 Tm
+(attention. They excel at sequence-to-sequence tasks such as translation, structured) Tj
+/F1 11 Tf
+1 0 0 1 52 345 Tm
+(extraction, and abstractive summarization.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 7 of 18) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 2666 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(11. Training Objectives, Masking, and Inference Decoding) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Training a decoder-only language model relies on teacher forcing. Given a sequence of) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(tokens [w_1, w_2, ..., w_T], the model computes logits for every position in parallel in) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(a single forward pass, comparing predicted next-token probabilities against shifted) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(ground truth [w_2, ..., w_T+1] via cross-entropy loss.) Tj
+/F2 12 Tf
+1 0 0 1 52 654 Tm
+(11.1 Causal Attention Mask) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(To prevent token t from cheating by peeking at token t+1 during parallel training, a) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(causal mask matrix M is added to Q * K^T / sqrt\(d_k\) before softmax, where M_{i,j} = 0) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(for j <= i and M_{i,j} = -infinity for j > i. Because exp\(-infinity\) = 0, future tokens) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(receive zero attention weight.) Tj
+/F2 12 Tf
+1 0 0 1 52 568 Tm
+(11.2 Autoregressive Decoding Strategies) Tj
+/F1 11 Tf
+1 0 0 1 52 551 Tm
+(At inference time, tokens are generated one by one and appended to the prompt. Decoding) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(parameters govern quality versus diversity:) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(  - Greedy Decoding \(temperature = 0\): Always picks argmax token. Deterministic and) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(  - factual \(good for RAG\), though prone to repetition on creative prompts.) Tj
+/F1 11 Tf
+1 0 0 1 52 491 Tm
+(  - Temperature Scaling: Divides logits by T before softmax. Lower T \(< 0.3\)) Tj
+/F1 11 Tf
+1 0 0 1 52 476 Tm
+(  - sharpens probabilities toward high-confidence answers; higher T \(> 0.8\) flattens) Tj
+/F1 11 Tf
+1 0 0 1 52 461 Tm
+(  - the distribution for creativity.) Tj
+/F1 11 Tf
+1 0 0 1 52 446 Tm
+(  - Top-k and Top-p \(Nucleus\) Sampling: Restricts sampling to either the k highest-) Tj
+/F1 11 Tf
+1 0 0 1 52 431 Tm
+(  - probability tokens or the smallest subset whose cumulative probability exceeds p) Tj
+/F1 11 Tf
+1 0 0 1 52 416 Tm
+(  - \(e.g., p = 0.9\), pruning absurd low-probability tails.) Tj
+/F2 12 Tf
+1 0 0 1 52 392 Tm
+(11.3 Post-Training Alignment) Tj
+/F1 11 Tf
+1 0 0 1 52 375 Tm
+(Raw pretrained models merely complete text. Supervised Fine-Tuning \(SFT\) on instruction-) Tj
+/F1 11 Tf
+1 0 0 1 52 360 Tm
+(response pairs teaches conversational formatting, while preference optimization \(RLHF /) Tj
+/F1 11 Tf
+1 0 0 1 52 345 Tm
+(DPO\) aligns outputs to be helpful, concise, and faithful to user instructions.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 8 of 18) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2328 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(12. Efficient Inference and Long-Context Scaling) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Standard self-attention scales quadratically with context length, creating severe) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(latency and VRAM bottlenecks when serving RAG prompts with many retrieved passages.) Tj
+/F2 12 Tf
+1 0 0 1 52 684 Tm
+(12.1 Key-Value \(KV\) Caching) Tj
+/F1 11 Tf
+1 0 0 1 52 667 Tm
+(During autoregressive generation, previously generated tokens never change. Instead of) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(recomputing K and V projections for the entire history on every new token step,) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(inference engines store past K and V tensors in GPU memory \(the KV cache\). Only the) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(newly generated token computes q_t, k_t, and v_t, turning per-step generation from) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(O\(n^2\) into O\(n\) work.) Tj
+/F2 12 Tf
+1 0 0 1 52 583 Tm
+(12.2 Grouped-Query Attention \(GQA\)) Tj
+/F1 11 Tf
+1 0 0 1 52 566 Tm
+(KV caches can grow larger than model weights for long prompts. Multi-Query Attention) Tj
+/F1 11 Tf
+1 0 0 1 52 551 Tm
+(\(MQA\) shares one K/V head across all query heads, while Grouped-Query Attention \(GQA\)) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(groups query heads \(e.g., 32 Q heads sharing 8 K/V heads\), slashing KV cache memory by) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(4x-8x with negligible quality drop.) Tj
+/F2 12 Tf
+1 0 0 1 52 497 Tm
+(12.3 FlashAttention and Rotary Position Embeddings \(RoPE\)) Tj
+/F1 11 Tf
+1 0 0 1 52 480 Tm
+(  - FlashAttention: Reorganizes attention into tiled GPU SRAM blocks and uses online) Tj
+/F1 11 Tf
+1 0 0 1 52 465 Tm
+(  - softmax rescaling so the full n x n attention matrix is never materialized in) Tj
+/F1 11 Tf
+1 0 0 1 52 450 Tm
+(  - slow HBM GPU memory, reducing attention memory from O\(n^2\) to O\(n\).) Tj
+/F1 11 Tf
+1 0 0 1 52 435 Tm
+(  - RoPE \(Rotary Position Embeddings\): Rotates Q and K vectors in 2D subspaces by) Tj
+/F1 11 Tf
+1 0 0 1 52 420 Tm
+(  - angles proportional to token position. The dot product q_m . k_n depends cleanly) Tj
+/F1 11 Tf
+1 0 0 1 52 405 Tm
+(  - on relative distance \(m - n\), enabling smooth context extension via frequency) Tj
+/F1 11 Tf
+1 0 0 1 52 390 Tm
+(  - scaling.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 9 of 18) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 2300 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(13. Dense Text Embeddings for Semantic Search) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Keyword search \(like SQL LIKE or TF-IDF\) matches exact strings and struggles with) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(synonyms \('car' vs. 'automobile'\) or paraphrased questions. Dense embedding models map) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(variable-length text into fixed-dimension vectors \(for example, 384, 768, or 1536) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(floats\) where semantic similarity corresponds to geometric proximity.) Tj
+/F2 12 Tf
+1 0 0 1 52 654 Tm
+(13.1 Bi-Encoder Architecture) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(Most RAG embedding models \(such as Sentence-BERT, BGE, E5, and Gemini embeddings\) use a) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(bi-encoder design:) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  1. Pass a document chunk through an encoder Transformer to obtain token hidden) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  1. states.) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(  2. Apply pooling \(commonly mean pooling over non-padding tokens, or taking the) Tj
+/F1 11 Tf
+1 0 0 1 52 562 Tm
+(  2. [CLS] vector\) to produce a single fixed-size vector u.) Tj
+/F1 11 Tf
+1 0 0 1 52 547 Tm
+(  3. Encode user queries independently with the same \(or asymmetric query-tuned\)) Tj
+/F1 11 Tf
+1 0 0 1 52 532 Tm
+(  3. encoder to produce vector v.) Tj
+/F1 11 Tf
+1 0 0 1 52 508 Tm
+(Because documents are embedded offline and stored in a vector index, querying millions) Tj
+/F1 11 Tf
+1 0 0 1 52 493 Tm
+(of chunks only requires encoding one short query at runtime.) Tj
+/F2 12 Tf
+1 0 0 1 52 469 Tm
+(13.2 Contrastive Training \(InfoNCE Loss\)) Tj
+/F1 11 Tf
+1 0 0 1 52 452 Tm
+(Embedding models are trained on \(query, positive_passage, negative_passages\) tuples) Tj
+/F1 11 Tf
+1 0 0 1 52 437 Tm
+(using contrastive loss. The objective pulls matching query-passage pairs closer together) Tj
+/F1 11 Tf
+1 0 0 1 52 422 Tm
+(in vector space while pushing unrelated in-batch and hard-negative passages farther) Tj
+/F1 11 Tf
+1 0 0 1 52 407 Tm
+(apart. Many modern models also use Matryoshka Representation Learning \(MRL\) so the first) Tj
+/F1 11 Tf
+1 0 0 1 52 392 Tm
+(256 or 512 dimensions remain useful even if truncated from a larger embedding.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 10 of 18) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 2117 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(14. Vector Similarity Metrics and Normalization) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Once text chunks and queries are mapped into R^d, retrieval ranks candidate chunks by a) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(distance or similarity metric.) Tj
+/F2 12 Tf
+1 0 0 1 52 684 Tm
+(14.1 Cosine Similarity) Tj
+/F1 11 Tf
+1 0 0 1 52 667 Tm
+(Measures the cosine of the angle between two vectors u and v, ignoring vector magnitude:) Tj
+/F2 11 Tf
+1 0 0 1 52 652 Tm
+(    cos_sim\(u, v\) = \(u . v\) / \(||u|| * ||v||\)) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(Ranges from -1 \(opposite\) to +1 \(identical direction\). Ideal for text embeddings because) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(document length or word frequency norms do not skew similarity.) Tj
+/F2 12 Tf
+1 0 0 1 52 598 Tm
+(14.2 Dot Product \(Inner Product\)) Tj
+/F1 11 Tf
+1 0 0 1 52 581 Tm
+(Computes sum\(u_i * v_i\) directly without dividing by norms. Fast to execute with) Tj
+/F1 11 Tf
+1 0 0 1 52 566 Tm
+(SIMD/BLAS instructions. When all vectors are L2-normalized to unit length \(||u|| = ||v||) Tj
+/F1 11 Tf
+1 0 0 1 52 551 Tm
+(= 1\), dot product is mathematically identical to cosine similarity.) Tj
+/F2 12 Tf
+1 0 0 1 52 527 Tm
+(14.3 Squared Euclidean \(L2\) Distance) Tj
+/F1 11 Tf
+1 0 0 1 52 510 Tm
+(Computes ||u - v||^2 = sum\(\(u_i - v_i\)^2\). Smaller values mean closer matches. For unit-) Tj
+/F1 11 Tf
+1 0 0 1 52 495 Tm
+(normalized vectors, ||u - v||^2 = 2 - 2 * cos_sim\(u, v\), so ranking by smallest L2) Tj
+/F1 11 Tf
+1 0 0 1 52 480 Tm
+(distance produces the exact same top-k ordering as ranking by highest cosine similarity.) Tj
+/F2 12 Tf
+1 0 0 1 52 456 Tm
+(14.4 Practical Tip for Vector Stores) Tj
+/F1 11 Tf
+1 0 0 1 52 439 Tm
+(Always verify that the distance metric configured in your vector database \(e.g., Chroma) Tj
+/F1 11 Tf
+1 0 0 1 52 424 Tm
+(collection metadata hnsw:space\) matches the metric recommended by your embedding model) Tj
+/F1 11 Tf
+1 0 0 1 52 409 Tm
+(\(typically 'cosine' for normalized sentence-transformers and Gemini embeddings\).) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 11 of 18) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2355 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(15. Vector Databases and Approximate Nearest Neighbor Search) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Exact brute-force k-nearest-neighbor \(k-NN\) search compares a query vector against every) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(stored vector, taking O\(N * d\) time. While fine for a few thousand course notes, exact) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(scan becomes too slow at millions of vectors. Vector databases use Approximate Nearest) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(Neighbor \(ANN\) indexes to achieve millisecond queries with >95-99% recall.) Tj
+/F2 12 Tf
+1 0 0 1 52 654 Tm
+(15.1 HNSW \(Hierarchical Navigable Small World\)) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(HNSW builds a multi-layer proximity graph over all vectors. Upper layers contain sparse) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(long-range links for rapid coarse navigation, while the bottom layer contains dense) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(local links. A search starts at an entry node in the top layer, greedily hops to closer) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(neighbors, and descends layer by layer. HNSW offers excellent recall-speed trade-offs) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(and is the default index in Chroma, Qdrant, and Weaviate.) Tj
+/F2 12 Tf
+1 0 0 1 52 553 Tm
+(15.2 IVF \(Inverted File Index\) and Product Quantization \(PQ\)) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(  - IVF: Clusters all vectors into k centroids via k-means. At query time, only the) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(  - nearest n_probe clusters are searched instead of the entire dataset.) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(  - Product Quantization \(PQ\): Splits each high-dimensional vector into sub-vectors) Tj
+/F1 11 Tf
+1 0 0 1 52 491 Tm
+(  - and replaces each sub-vector with its closest codebook ID, compressing RAM usage) Tj
+/F1 11 Tf
+1 0 0 1 52 476 Tm
+(  - by 8x-32x at the cost of slight precision loss.) Tj
+/F2 12 Tf
+1 0 0 1 52 452 Tm
+(15.3 Metadata Filtering) Tj
+/F1 11 Tf
+1 0 0 1 52 435 Tm
+(In CourseMateAI, chunks carry metadata such as source filename, page number, course) Tj
+/F1 11 Tf
+1 0 0 1 52 420 Tm
+(module, or upload timestamp. Pre-filtering or inline graph filtering ensures retrieval) Tj
+/F1 11 Tf
+1 0 0 1 52 405 Tm
+(only searches documents relevant to the user's selected course or chapter.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 12 of 18) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 2063 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(16. Retrieval-Augmented Generation \(RAG\) Architecture) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Pretrained LLMs have two major weaknesses when used alone on private or course-specific) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(material: \(1\) their parametric knowledge is frozen at a training cutoff and lacks your) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(personal lecture notes, and \(2\) when uncertain, they may hallucinate plausible-sounding) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(but incorrect facts.) Tj
+/F1 11 Tf
+1 0 0 1 52 654 Tm
+(RAG solves both problems by pairing a retriever with a generator in two distinct phases:) Tj
+/F2 12 Tf
+1 0 0 1 52 630 Tm
+(16.1 Offline Indexing \(Ingestion\) Pipeline) Tj
+/F1 11 Tf
+1 0 0 1 52 613 Tm
+(  1. Load: Extract raw text and metadata from PDFs, TXT, DOCX, or web pages.) Tj
+/F1 11 Tf
+1 0 0 1 52 598 Tm
+(  2. Split: Divide long documents into coherent, overlapping chunks.) Tj
+/F1 11 Tf
+1 0 0 1 52 583 Tm
+(  3. Embed: Convert each chunk into a dense vector using an embedding model.) Tj
+/F1 11 Tf
+1 0 0 1 52 568 Tm
+(  4. Store: Persist chunks, embeddings, and metadata inside a vector store \(e.g.,) Tj
+/F1 11 Tf
+1 0 0 1 52 553 Tm
+(  4. Chroma\).) Tj
+/F2 12 Tf
+1 0 0 1 52 529 Tm
+(16.2 Online Query \(Retrieval + Generation\) Pipeline) Tj
+/F1 11 Tf
+1 0 0 1 52 512 Tm
+(  1. Embed Query: Convert the user's question into an embedding vector using the) Tj
+/F1 11 Tf
+1 0 0 1 52 497 Tm
+(  1. exact same embedding model used during indexing.) Tj
+/F1 11 Tf
+1 0 0 1 52 482 Tm
+(  2. Retrieve: Fetch the top-k most relevant chunks from the vector database.) Tj
+/F1 11 Tf
+1 0 0 1 52 467 Tm
+(  3. Augment Prompt: Insert retrieved chunk texts into a structured prompt template) Tj
+/F1 11 Tf
+1 0 0 1 52 452 Tm
+(  3. alongside system grounding instructions.) Tj
+/F1 11 Tf
+1 0 0 1 52 437 Tm
+(  4. Generate: Pass the augmented prompt to an LLM \(e.g., Groq or Gemini\) to) Tj
+/F1 11 Tf
+1 0 0 1 52 422 Tm
+(  4. produce a grounded, cited answer.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 13 of 18) Tj
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 2428 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(17. Document Loading and Chunking Strategies) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Chunking quality often makes or breaks a RAG application. Chunks that are too large) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(dilute embedding precision with multiple unrelated topics; chunks that are too small) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(lose surrounding context needed to answer questions.) Tj
+/F2 12 Tf
+1 0 0 1 52 669 Tm
+(17.1 CharacterTextSplitter vs. RecursiveCharacterTextSplitter) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(  - CharacterTextSplitter: Splits on a single fixed separator \(default '\\n\\n'\). If a) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(  - single paragraph exceeds chunk_size, it cannot split further and emits a size) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(  - warning.) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  - RecursiveCharacterTextSplitter: Tries separators in priority order ['\\n\\n',) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  - '\\n', ' ', '']. It keeps paragraphs intact when possible, only falling back to) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(  - line, word, or character boundaries when a piece is still too large.) Tj
+/F2 12 Tf
+1 0 0 1 52 553 Tm
+(17.2 TokenTextSplitter \(tiktoken\)) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(Splits strictly by token counts using BPE tokenizers such as tiktoken. This ensures) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(chunks never exceed an embedding model's token ceiling \(for example, 512 tokens for many) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(local Hugging Face models\) or overflow an LLM prompt budget.) Tj
+/F2 12 Tf
+1 0 0 1 52 482 Tm
+(17.3 Why Chunk Overlap Matters) Tj
+/F1 11 Tf
+1 0 0 1 52 465 Tm
+(If a key definition or sentence sits right on a chunk boundary, splitting cleanly) Tj
+/F1 11 Tf
+1 0 0 1 52 450 Tm
+(without overlap can sever the subject from its explanation. Adding 10%-20% overlap) Tj
+/F1 11 Tf
+1 0 0 1 52 435 Tm
+(\(e.g., chunk_size=800, chunk_overlap=120\) preserves continuity across adjacent chunks.) Tj
+/F2 12 Tf
+1 0 0 1 52 411 Tm
+(17.4 Document-Aware & Semantic Chunking) Tj
+/F1 11 Tf
+1 0 0 1 52 394 Tm
+(MarkdownHeaderTextSplitter and code splitters respect structural headings or functions.) Tj
+/F1 11 Tf
+1 0 0 1 52 379 Tm
+(Semantic chunkers embed consecutive sentences and insert split boundaries wherever) Tj
+/F1 11 Tf
+1 0 0 1 52 364 Tm
+(cosine similarity drops sharply between adjacent sentences.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 14 of 18) Tj
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 2347 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(18. Advanced Retrieval: Hybrid Search, Reranking, and Query Rewriting) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Basic top-k dense vector retrieval works well for conceptual questions, yet struggles on) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(exact acronyms, error codes, function names, or multi-part conversational queries.) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(Production RAG systems add three upgrades:) Tj
+/F2 12 Tf
+1 0 0 1 52 669 Tm
+(18.1 Hybrid Search \(BM25 + Dense Vectors\)) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(Sparse lexical retrievers such as BM25 score exact keyword matches weighted by inverse) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(document frequency. Combining BM25 with dense vector search via Reciprocal Rank Fusion) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(\(RRF\) captures both semantic meaning and exact identifiers \(such as 'CS 5181' or 'Error) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(-3'\).) Tj
+/F2 12 Tf
+1 0 0 1 52 583 Tm
+(18.2 Two-Stage Retrieval with Cross-Encoder Reranking) Tj
+/F1 11 Tf
+1 0 0 1 52 566 Tm
+(Bi-encoders encode query and chunk separately, missing fine-grained token-to-token) Tj
+/F1 11 Tf
+1 0 0 1 52 551 Tm
+(interactions. A two-stage pipeline first retrieves a broad candidate set \(e.g., top) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(20-50 chunks\) quickly using a vector store, then scores each \(query, chunk\) pair jointly) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(through a Cross-Encoder reranker \(such as BGE-Reranker or Cohere Rerank\) to select the) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(top 3-5 passages for the LLM.) Tj
+/F2 12 Tf
+1 0 0 1 52 482 Tm
+(18.3 Query Transformation Techniques) Tj
+/F1 11 Tf
+1 0 0 1 52 465 Tm
+(  - Conversational Query Condensing: Rewrites follow-up questions \('Why does it fail) Tj
+/F1 11 Tf
+1 0 0 1 52 450 Tm
+(  - there?'\) into standalone queries using chat history before embedding.) Tj
+/F1 11 Tf
+1 0 0 1 52 435 Tm
+(  - Multi-Query Expansion: Generates 3-4 paraphrased sub-queries via an LLM,) Tj
+/F1 11 Tf
+1 0 0 1 52 420 Tm
+(  - retrieves for each, and deduplicates the union of chunks.) Tj
+/F1 11 Tf
+1 0 0 1 52 405 Tm
+(  - HyDE \(Hypothetical Document Embeddings\): Prompts an LLM to draft a hypothetical) Tj
+/F1 11 Tf
+1 0 0 1 52 390 Tm
+(  - answer and embeds that answer to match document phrasing more closely.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 15 of 18) Tj
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 1967 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(19. Grounded Generation and Prompt Design) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(Even with perfect retrieval, a poorly prompted LLM may ignore retrieved passages, mix) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(outside assumptions with course material, or invent citations.) Tj
+/F2 12 Tf
+1 0 0 1 52 684 Tm
+(19.1 Essential Grounding Rules in System Prompts) Tj
+/F1 11 Tf
+1 0 0 1 52 667 Tm
+(  - Explicit Boundary: Instruct the model to answer using ONLY the provided context) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(  - passages.) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(  - Abstention Policy: Explicitly allow and instruct the model to say 'I could not) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(  - find that in the provided documents' when context is insufficient.) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  - Source Attribution: Format each retrieved chunk with its source filename and) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  - page number \(e.g., [notes.pdf, p. 4]\) so the model can cite exact locations.) Tj
+/F2 12 Tf
+1 0 0 1 52 568 Tm
+(19.2 Handling 'Lost in the Middle') Tj
+/F1 11 Tf
+1 0 0 1 52 551 Tm
+(Empirical studies show LLMs recall information placed at the very beginning or very end) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(of a long prompt better than details buried in the middle. Keeping k modest \(3-6 high-) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(precision chunks after reranking\) and placing the highest-scoring chunks at the edges) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(improves answer accuracy.) Tj
+/F2 12 Tf
+1 0 0 1 52 482 Tm
+(19.3 Structured Output for UI Integration) Tj
+/F1 11 Tf
+1 0 0 1 52 465 Tm
+(Using Pydantic schemas with model.with_structured_output\(...\) lets a Streamlit or web) Tj
+/F1 11 Tf
+1 0 0 1 52 450 Tm
+(backend receive separate fields for answer text, confidence status, and cited source) Tj
+/F1 11 Tf
+1 0 0 1 52 435 Tm
+(pages instead of parsing unstructured Markdown strings.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 16 of 18) Tj
+ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 2171 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(20. Evaluating RAG Pipelines) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(You cannot improve a RAG pipeline reliably by eyeballing a couple of examples.) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(Evaluation splits the system into two measurable halves - Retrieval Quality and) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(Generation Quality - often referred to as the RAG Triad.) Tj
+/F2 12 Tf
+1 0 0 1 52 669 Tm
+(20.1 Retrieval Metrics) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(  - Context Precision / Hit Rate@k: What fraction of retrieved chunks are actually) Tj
+/F1 11 Tf
+1 0 0 1 52 637 Tm
+(  - relevant to the question, and do relevant chunks rank near the top?) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(  - Context Recall: Out of all evidence needed to answer the reference question, how) Tj
+/F1 11 Tf
+1 0 0 1 52 607 Tm
+(  - much did the retriever successfully fetch in the top-k results?) Tj
+/F1 11 Tf
+1 0 0 1 52 592 Tm
+(  - MRR \(Mean Reciprocal Rank\): Measures 1 / rank of the first relevant chunk,) Tj
+/F1 11 Tf
+1 0 0 1 52 577 Tm
+(  - rewarding systems that place the best chunk at rank 1.) Tj
+/F2 12 Tf
+1 0 0 1 52 553 Tm
+(20.2 Generation Metrics) Tj
+/F1 11 Tf
+1 0 0 1 52 536 Tm
+(  - Faithfulness \(Groundedness\): Are all claims made in the generated answer) Tj
+/F1 11 Tf
+1 0 0 1 52 521 Tm
+(  - directly supported by the retrieved context, with zero unsupported) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(  - hallucinations?) Tj
+/F1 11 Tf
+1 0 0 1 52 491 Tm
+(  - Answer Relevance: Does the response actually address the user's question) Tj
+/F1 11 Tf
+1 0 0 1 52 476 Tm
+(  - directly and completely without drifting off-topic?) Tj
+/F2 12 Tf
+1 0 0 1 52 452 Tm
+(20.3 Practical Evaluation Workflow) Tj
+/F1 11 Tf
+1 0 0 1 52 435 Tm
+(Start by curating a small golden test set of 20-50 realistic student questions paired) Tj
+/F1 11 Tf
+1 0 0 1 52 420 Tm
+(with expected source pages and reference answers. Whenever you adjust chunk_size,) Tj
+/F1 11 Tf
+1 0 0 1 52 405 Tm
+(embedding models, or prompts, re-run the benchmark to confirm both retrieval recall and) Tj
+/F1 11 Tf
+1 0 0 1 52 390 Tm
+(faithfulness improve.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 17 of 18) Tj
+ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 2559 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 52 740 Tm
+(21. Common RAG Pitfalls & Quick Exam Review) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(When debugging or tuning CourseMateAI, check these frequent issues first:) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(  1. Embedding Mismatch: Indexing chunks with one embedding model \(e.g., all-) Tj
+/F1 11 Tf
+1 0 0 1 52 693 Tm
+(  1. MiniLM-L6-v2\) and querying with a different model produces meaningless) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(  1. similarity scores.) Tj
+/F1 11 Tf
+1 0 0 1 52 663 Tm
+(  2. Dirty PDF Extraction: Scanned PDFs without OCR yield empty strings, while) Tj
+/F1 11 Tf
+1 0 0 1 52 648 Tm
+(  2. multi-column layouts can interleave lines unless parsed carefully.) Tj
+/F1 11 Tf
+1 0 0 1 52 633 Tm
+(  3. Missing Metadata: Without source and page metadata attached to every chunk,) Tj
+/F1 11 Tf
+1 0 0 1 52 618 Tm
+(  3. users cannot verify where an answer came from.) Tj
+/F1 11 Tf
+1 0 0 1 52 603 Tm
+(  4. Over-stuffed Context: Passing 20 noisy chunks inflates token cost, slows) Tj
+/F1 11 Tf
+1 0 0 1 52 588 Tm
+(  4. latency, and increases distraction.) Tj
+/F2 12 Tf
+1 0 0 1 52 564 Tm
+(22. Summary Review Questions) Tj
+/F1 11 Tf
+1 0 0 1 52 547 Tm
+(  Q1. Why does Scaled Dot-Product Attention divide Q * K^T by sqrt\(d_k\)?) Tj
+/F1 11 Tf
+1 0 0 1 52 532 Tm
+(  A1. To prevent large dot-product magnitudes from pushing softmax into tiny-) Tj
+/F1 11 Tf
+1 0 0 1 52 517 Tm
+(  A1. gradient saturation zones.) Tj
+/F1 11 Tf
+1 0 0 1 52 502 Tm
+(  Q2. Why does PyPDFLoader + TokenTextSplitter with chunk_size=1000 often return) Tj
+/F1 11 Tf
+1 0 0 1 52 487 Tm
+(  Q2. one chunk per page?) Tj
+/F1 11 Tf
+1 0 0 1 52 472 Tm
+(  A2. PyPDFLoader creates one Document per page \(typically 300-750 tokens\), and) Tj
+/F1 11 Tf
+1 0 0 1 52 457 Tm
+(  A2. split_documents splits each Document independently without merging across) Tj
+/F1 11 Tf
+1 0 0 1 52 442 Tm
+(  A2. pages.) Tj
+/F1 11 Tf
+1 0 0 1 52 427 Tm
+(  Q3. When should you combine BM25 with dense vector retrieval?) Tj
+/F1 11 Tf
+1 0 0 1 52 412 Tm
+(  A3. Whenever queries include exact codes, names, formulas, or rare technical) Tj
+/F1 11 Tf
+1 0 0 1 52 397 Tm
+(  A3. terms alongside conceptual questions.) Tj
+/F1 11 Tf
+1 0 0 1 52 382 Tm
+(  Q4. What is the difference between Faithfulness and Context Recall?) Tj
+/F1 11 Tf
+1 0 0 1 52 367 Tm
+(  A4. Context Recall evaluates whether the retriever found the right evidence;) Tj
+/F1 11 Tf
+1 0 0 1 52 352 Tm
+(  A4. Faithfulness evaluates whether the LLM stuck strictly to that evidence.) Tj
+/F1 9 Tf
+1 0 0 1 52 34 Tm
+(CS 5181 CourseMateAI Lecture Notes  |  Page 18 of 18) Tj
+ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 39 0 R >>
+endobj
+xref
+0 41
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000242 00000 n 
+0000000339 00000 n 
+0000000441 00000 n 
+0000003417 00000 n 
+0000003553 00000 n 
+0000006330 00000 n 
+0000006466 00000 n 
+0000009280 00000 n 
+0000009417 00000 n 
+0000012184 00000 n 
+0000012322 00000 n 
+0000014849 00000 n 
+0000014987 00000 n 
+0000017926 00000 n 
+0000018064 00000 n 
+0000020653 00000 n 
+0000020791 00000 n 
+0000023510 00000 n 
+0000023648 00000 n 
+0000026029 00000 n 
+0000026167 00000 n 
+0000028520 00000 n 
+0000028658 00000 n 
+0000030828 00000 n 
+0000030966 00000 n 
+0000033374 00000 n 
+0000033512 00000 n 
+0000035628 00000 n 
+0000035766 00000 n 
+0000038247 00000 n 
+0000038385 00000 n 
+0000040785 00000 n 
+0000040923 00000 n 
+0000042943 00000 n 
+0000043081 00000 n 
+0000045305 00000 n 
+0000045443 00000 n 
+0000048055 00000 n 
+trailer
+<< /Size 41 /Root 1 0 R >>
+startxref
+48193
+%%EOF

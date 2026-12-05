@@ -1,12 +1,18 @@
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
-from langchain_community.document_loaders import TextLoader
+from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 
-data = TextLoader("document_loaders/notes.txt")
+data = PyPDFLoader("document_loaders/notes.pdf")
 docs = data.load()
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size = 1000,
+    chunk_overlap = 100
+)
 
 template = ChatPromptTemplate.from_messages([
     (
@@ -15,6 +21,8 @@ template = ChatPromptTemplate.from_messages([
     ),
     ("human", "{data}")
 ])
+
+chunks = splitter(docs)
 # template = ChatPromptTemplate.from_messages([
 #     (
 #         "system",
