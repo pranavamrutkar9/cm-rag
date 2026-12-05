@@ -6,14 +6,6 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 
-data = PyPDFLoader("document_loaders/notes.pdf")
-docs = data.load()
-
-splitter = RecursiveCharacterTextSplitter(
-    chunk_size = 1000,
-    chunk_overlap = 100
-)
-
 template = ChatPromptTemplate.from_messages([
     (
         "system",
@@ -22,7 +14,6 @@ template = ChatPromptTemplate.from_messages([
     ("human", "{data}")
 ])
 
-chunks = splitter(docs)
 # template = ChatPromptTemplate.from_messages([
 #     (
 #         "system",
