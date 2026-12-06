@@ -1,0 +1,23 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local vector stores
+chroma-db/
+chrome-db/
+mmr-db/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
